@@ -1,0 +1,19 @@
+[project]
+name = "day-13-end-to-end-rag"
+version = "0.1.0"
+description = "An employee policy assistant using retrieval-augmented generation"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "groq>=1.7.0",
+    "numpy>=1.26",
+    "python-dotenv>=1.2.4",
+    "sentence-transformers>=3.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
