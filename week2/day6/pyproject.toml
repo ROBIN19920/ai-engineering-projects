@@ -1,8 +1,17 @@
 [project]
-name = "day6"
+name = "day6-prompt-engineering"
 version = "0.1.0"
-requires-python = ">=3.14"
+description = "A learning exercise in prompt-based customer support classification with Groq."
+readme = "README.md"
+requires-python = ">=3.10"
 dependencies = [
     "groq>=1.7.0",
     "python-dotenv>=1.2.4",
 ]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]
