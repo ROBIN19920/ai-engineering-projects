@@ -26,12 +26,16 @@ def _create_client() -> Groq:
 
 
 def retrieve_info(question: str) -> str | None:
-    """Return the first knowledge-base fact whose keyword appears in question."""
+    """Return all knowledge-base facts whose keywords appear in question."""
     normalized_question = question.casefold()
-    for keyword, information in KNOWLEDGE_BASE.items():
-        if keyword in normalized_question:
-            return information
-    return None
+    matching_facts = [
+        information
+        for keyword, information in KNOWLEDGE_BASE.items()
+        if keyword in normalized_question
+    ]
+    if not matching_facts:
+        return None
+    return "\n".join(matching_facts)
 
 
 def ask_llm(question: str) -> str:
