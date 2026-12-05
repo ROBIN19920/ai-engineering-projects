@@ -1,0 +1,21 @@
+# Internal AI development instructions
+AGENTS.md
+LEARNING_CONTEXT.md
+
+# Personal learning notes
+learning-notes/
+private-notes/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.vscode/
+.idea/
