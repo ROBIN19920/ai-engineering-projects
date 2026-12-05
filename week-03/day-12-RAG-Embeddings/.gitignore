@@ -1,0 +1,18 @@
+# Local environment configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and generated files
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Operating system metadata
+.DS_Store
+
+# Model weights or caches stored within this project
+.cache/
+models/
+huggingface/
