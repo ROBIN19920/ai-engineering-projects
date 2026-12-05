@@ -1,64 +1,53 @@
-# Day 12 — Text Embeddings and Semantic Search
 
-This project introduces text embeddings and uses them for a small semantic search experiment. A pretrained Sentence Transformers model turns sentences and documents into numeric vectors; NumPy cosine similarity compares those vectors. This is a focused retrieval lesson, not a complete RAG chatbot.
 
-## Concepts learned
+# Text Embeddings and Semantic Search
 
-- **Text embeddings:** dense numeric vectors representing text. Similar meanings often map to vectors pointing in similar directions, even when words differ.
-- **Sentence Transformers:** a library for using pretrained models to encode sentences and paragraphs. `all-MiniLM-L6-v2` produces 384-dimensional embeddings and runs locally after its model files are available.
-- **Vector representations:** each text becomes an array of numbers. The model's output for a document and a query can be compared because both use the same model and vector space.
-- **Cosine similarity:** the dot product divided by the product of vector magnitudes. Values closer to 1 indicate more aligned directions. It is a ranking signal, not a calibrated probability or a guarantee of relevance.
-- **Semantic search:** encode a query and each document, score every pair, and sort documents by descending score.
+A lightweight Python project that converts text into dense vector representations and ranks documents by semantic similarity. It uses a pretrained Sentence Transformers model to generate embeddings and NumPy to calculate cosine similarity.
 
-## Project architecture
+## Overview
+
+The project contains two runnable components:
+
+- **Embedding comparison** — encodes two text inputs and compares their vector representations using cosine similarity.
+- **Semantic search** — encodes a query and a small in-memory document collection, scores each document against the query, and returns the highest-ranked matches.
+
+The embedding model, `all-MiniLM-L6-v2`, produces 384-dimensional sentence embeddings and runs locally.
+
+## Technical Stack
+
+- Python 3.11
+- Sentence Transformers
+- NumPy
+- uv for dependency and environment management
+
+## Project Structure
 
 ```text
 day-12-RAG-Embeddings/
-├── .env                # Local configuration; currently contains no required values
-├── .env.example        # Safe configuration template; no API key is needed
-├── .gitignore          # Ignores local secrets, environments, and generated caches
-├── .python-version     # Selects Python 3.11 with uv
-├── README.md           # Learning notes and setup guide
-├── main.py             # Command-line entry point for the two experiments
-├── embed_rag.py        # Sentence embeddings and a NumPy cosine comparison
-├── semantic_search.py  # Sample document corpus and similarity ranking
-├── pyproject.toml      # Project metadata and direct dependencies
-└── uv.lock             # Reproducible resolved dependency versions
+├── embed_rag.py        # Embedding generation and cosine similarity
+├── main.py             # Command-line entry point
+├── semantic_search.py  # Similarity-based document retrieval
+├── pyproject.toml      # Project metadata and dependencies
+├── uv.lock             # Locked dependency versions
+└── README.md
 ```
 
-`main.py` accepts one argument and imports only the selected experiment. `embed_rag.py` encodes two related example sentences, displays the vector sizes and first ten values, then compares the vectors. `semantic_search.py` encodes a fixed collection and query, calculates one cosine score per document, and prints the three highest-ranked results. Both experiment modules validate text/vector inputs before calculating similarity.
+## Setup
 
-## Prerequisites
+Install [uv](https://docs.astral.sh/uv/) if it is not already available.
 
-- Python 3.11
-- [uv](https://docs.astral.sh/uv/) for environment and dependency management
-- Internet access for installing packages and downloading `all-MiniLM-L6-v2` on its first run
-
-No API key or cloud model account is required. Sentence Transformers downloads the pretrained model and runs inference locally. No `.env` variable is currently read by the application.
-
-## Clone and install
-
-From the parent directory where you want the repository:
+From the repository root:
 
 ```bash
-git clone https://github.com/ROBIN19920/ai-engineering-projects.git
-cd ai-engineering-projects/week-03/day-12-RAG-Embeddings
+cd week-03/day-12-RAG-Embeddings
 uv sync
 ```
 
-If you are working in a copy of the repository that already includes this project, simply `cd` into `week-03/day-12-RAG-Embeddings` and run `uv sync` there. `uv sync` reads `pyproject.toml` and `uv.lock`, creates the local `.venv/`, and installs the locked dependencies.
+This creates the project environment and installs the dependencies recorded in the lockfile. Python 3.11 is selected through `.python-version`.
 
-## Environment setup
+The pretrained model is downloaded automatically on the first run. An internet connection is required for the initial download; model inference runs locally afterward.
 
-The project currently needs no environment variables. `.env.example` documents this and can be copied to create your ignored local `.env` file if you want one:
-
-```bash
-cp .env.example .env
-```
-
-Do not add credentials: no API key is required. `.env` is excluded from Git; `.env.example` is intentionally trackable.
-
-## Run the experiments
+## Usage
 
 Run the embedding comparison:
 
@@ -66,37 +55,42 @@ Run the embedding comparison:
 uv run main.py embeddings
 ```
 
-Run semantic search over the built-in sample documents:
+Run semantic search against the included sample document collection:
 
 ```bash
 uv run main.py search
 ```
 
-The equivalent direct script commands are `uv run embed_rag.py` and `uv run semantic_search.py`. The first experiment run may download model files; subsequent runs generally use the local model cache.
+The components can also be run independently:
 
-## Similarity in plain language
+```bash
+uv run embed_rag.py
+uv run semantic_search.py
+```
 
-An embedding is a point represented by many coordinates. Cosine similarity compares the angle between two vectors rather than their lengths. This is useful for comparing text vectors: a query like “find text that means the same thing” can rank a document about semantic search highly even when they do not share many exact words. The program sorts every document score from highest to lowest and shows the first three.
+## How It Works
 
-## Troubleshooting and reproducing results
+1. The Sentence Transformers model converts each input text into a 384-dimensional vector.
+2. The query and document vectors are represented in the same embedding space.
+3. Cosine similarity measures the alignment between the query vector and each document vector.
+4. Documents are sorted by similarity score, with the highest-scoring matches returned first.
 
-- **Package installation fails:** check that Python 3.11 and `uv` are available, then retry `uv sync` with an internet connection. The lockfile records resolved dependency versions for repeatable installs.
-- **Model download fails:** confirm internet access and available disk space. The first run downloads `all-MiniLM-L6-v2`; inference then runs locally.
-- **A cached model is unavailable:** run either experiment again while online so Sentence Transformers can fetch the model. The cache is normally outside this project; if you place generated model files inside it, `.gitignore` excludes `.cache/`, `models/`, and `huggingface/`.
-- **Reproduce an environment:** clone the repository, enter this project directory, and run `uv sync`; then run each command above. `uv.lock` pins the resolved dependency graph, while `.python-version` selects Python 3.11.
+Cosine similarity is a ranking signal, not a probability or a guarantee that a result is relevant.
 
-## Limitations
+## Scope and Limitations
 
-- The sample corpus is tiny, fixed in the source code, and not loaded from real files.
-- Every document is embedded in memory for each run; there is no persistent index or vector database.
-- Similarity scores are approximate relevance signals and require human judgment.
-- Model quality depends on the language, domain, and intended use; this model is not guaranteed to fit every task.
-- Long documents may need to be split into smaller passages before embedding. Chunking, indexing, evaluation, and answer generation are outside this exercise.
-- The first model download needs network access and disk space.
+- The document collection is a small sample defined in code.
+- Documents and embeddings are held in memory; no persistent index or vector database is used.
+- Retrieval is based on cosine similarity and does not include a reranking stage.
+- The project does not generate answers or implement a complete retrieval-augmented generation (RAG) pipeline.
+- Model performance depends on the language and domain of the input text.
+- Production use would require additional work such as document ingestion, chunking, persistent indexing, retrieval evaluation, and monitoring.
 
-## Learning-source reference and differences
+## Reproducibility
 
-- Lecture: [Padho with Pratyush — Day 12](https://www.youtube.com/watch?v=fqf4pdGCev0)
-- Reference implementation: [week3/day12 on GitHub](https://github.com/perryvegehan/padho_with_pratyush_Ai_Enginner/tree/main/week3/day12)
+The project uses `pyproject.toml` for dependency declarations and `uv.lock` to record resolved package versions. To recreate the environment, run:
 
-The reference folder contains `embed_rag.py`, `main.py`, and project metadata. This implementation keeps the embedding demonstration and its Sentence Transformers/NumPy approach, adds more input checks and explanations, and adds the requested standalone `semantic_search.py` document-ranking experiment. It does not add a chatbot, external LLM API, or vector database.
+```bash
+uv sync
+```
+
