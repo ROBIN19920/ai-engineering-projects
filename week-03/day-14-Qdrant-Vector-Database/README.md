@@ -210,11 +210,4 @@ Similarity values depend on the model and query. No benchmark score is claimed.
 
 Day 13 computes cosine similarity in application memory and keeps the policy records in Python. Day 14 stores vectors in Qdrant Cloud and asks the database to perform similarity search. This project follows Day 13's Python 3.11, `uv`, pytest, and environment-based configuration conventions while using the requested `src/qdrant_rag` package layout.
 
-## References
 
-- [Day 14 lesson repository](https://github.com/perryvegehan/padho_with_pratyush_Ai_Enginner/tree/main/week3/day14)
-- [Day 14 video lesson](https://www.youtube.com/watch?v=7bxSYeNSWmQ)
-- [Day 13 project in this repository](../day-13-End-to-End-RAG/README.md)
-- [Qdrant documentation](https://qdrant.tech/documentation/)
-- [Sentence Transformers documentation](https://www.sbert.net/)
-- [Groq API documentation](https://console.groq.com/docs/quickstart)
