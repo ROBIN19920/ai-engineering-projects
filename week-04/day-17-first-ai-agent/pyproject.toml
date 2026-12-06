@@ -1,0 +1,11 @@
+[project]
+name = "day-17-first-ai-agent"
+version = "0.1.0"
+description = "A beginner-friendly AI research agent with web search and calculator tools"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "groq>=1.7.0",
+    "python-dotenv>=1.2.4",
+    "tavily-python>=0.7.0",
+]
