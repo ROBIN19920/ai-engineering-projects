@@ -1,0 +1,113 @@
+--- Chunk 1 (100 characters) ---
+A small town library receives questions from readers who want clear answers. When an answer depends 
+
+--- Chunk 2 (100 characters) ---
+on a long report, the library first needs to divide that report into useful pieces. If a piece is to
+
+--- Chunk 3 (100 characters) ---
+o large, it may exceed the context window of a language model. If it is too small, it may lose the d
+
+--- Chunk 4 (100 characters) ---
+etails that explain what a sentence means.
+
+The man who did the crime was John. Investigators interv
+
+--- Chunk 5 (100 characters) ---
+iewed several people, then compared their accounts with the evidence collected at the scene. A reade
+
+--- Chunk 6 (100 characters) ---
+r searching only for the word “crime” should still be able to find the sentence that names John, so 
+
+--- Chunk 7 (100 characters) ---
+the relationship between the person and the event matters.
+
+A paragraph can make a complete point ac
+
+--- Chunk 8 (100 characters) ---
+ross several sentences. For example, a community garden gives neighbors a place to grow vegetables, 
+
+--- Chunk 9 (100 characters) ---
+share tools, and learn from one another. Volunteers plan the beds in early spring, check the soil, a
+
+--- Chunk 10 (100 characters) ---
+nd choose plants that suit the local weather. During summer, they water the garden and invite famili
+
+--- Chunk 11 (100 characters) ---
+es to harvest produce. The paragraph describes one connected activity, so keeping its sentences toge
+
+--- Chunk 12 (100 characters) ---
+ther can help preserve context.
+
+Sometimes a single paragraph is longer than the preferred chunk siz
+
+--- Chunk 13 (100 characters) ---
+e. A museum guide may describe how an artifact was found, cleaned, dated, and placed in an exhibit, 
+
+--- Chunk 14 (100 characters) ---
+with several details in one continuous paragraph. A paragraph splitter can preserve short paragraphs
+
+--- Chunk 15 (100 characters) ---
+, but it has to divide an oversized paragraph somehow to respect a maximum length. That division may
+
+--- Chunk 16 (100 characters) ---
+ happen within a sentence, so a reader should inspect the boundary and decide whether the context re
+
+--- Chunk 17 (100 characters) ---
+mains understandable.
+
+The iPhone section describes product specifications. A current iPhone model c
+
+--- Chunk 18 (100 characters) ---
+an include a bright display, a capable processor, camera lenses for different shooting conditions, a
+
+--- Chunk 19 (100 characters) ---
+nd battery features that support daily use. Specifications help shoppers compare devices, but a list
+
+--- Chunk 20 (100 characters) ---
+ of features does not explain how Apple earns revenue or manages its costs.
+
+Apple's financial perfo
+
+--- Chunk 21 (100 characters) ---
+rmance belongs to a different topic. Investors examine revenue, operating expenses, profit, cash flo
+
+--- Chunk 22 (100 characters) ---
+w, and changes across fiscal periods. A financial report might explain that product sales and servic
+
+--- Chunk 23 (100 characters) ---
+es both contribute to the company's results. These figures provide business context, while phone spe
+
+--- Chunk 24 (100 characters) ---
+cifications describe the device itself; mixing the two topics into one retrieval chunk can make a la
+
+--- Chunk 25 (100 characters) ---
+ter question harder to answer accurately.
+
+Weather reports provide another example of connected info
+
+--- Chunk 26 (100 characters) ---
+rmation. A forecast may state that rain is likely in the afternoon, describe expected temperatures, 
+
+--- Chunk 27 (100 characters) ---
+and recommend carrying an umbrella. Those details are useful together because they describe the same
+
+--- Chunk 28 (100 characters) ---
+ place and time. A chunk boundary placed between the forecast and its recommendation could leave a r
+
+--- Chunk 29 (100 characters) ---
+etrieval system with only half of the useful advice.
+
+A recipe has a different structure. Ingredient
+
+--- Chunk 30 (100 characters) ---
+s form a list, while preparation steps describe a sequence: wash the vegetables, heat the pan, cook 
+
+--- Chunk 31 (100 characters) ---
+the onions, and add the remaining ingredients. If the directions are split carelessly, a reader may 
+
+--- Chunk 32 (100 characters) ---
+retrieve a step without the ingredient or timing it depends on. The best boundary therefore depends 
+
+--- Chunk 33 (53 characters) ---
+on how people will ask questions about the document.
+

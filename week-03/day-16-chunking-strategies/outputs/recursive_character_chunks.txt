@@ -1,0 +1,125 @@
+--- Chunk 1 (99 characters) ---
+A small town library receives questions from readers who want clear answers. When an answer depends
+
+--- Chunk 2 (93 characters) ---
+an answer depends on a long report, the library first needs to divide that report into useful
+
+--- Chunk 3 (98 characters) ---
+report into useful pieces. If a piece is too large, it may exceed the context window of a language
+
+--- Chunk 4 (93 characters) ---
+of a language model. If it is too small, it may lose the details that explain what a sentence
+
+--- Chunk 5 (22 characters) ---
+what a sentence means.
+
+--- Chunk 6 (97 characters) ---
+The man who did the crime was John. Investigators interviewed several people, then compared their
+
+--- Chunk 7 (98 characters) ---
+then compared their accounts with the evidence collected at the scene. A reader searching only for
+
+--- Chunk 8 (97 characters) ---
+searching only for the word “crime” should still be able to find the sentence that names John, so
+
+--- Chunk 9 (78 characters) ---
+that names John, so the relationship between the person and the event matters.
+
+--- Chunk 10 (95 characters) ---
+A paragraph can make a complete point across several sentences. For example, a community garden
+
+--- Chunk 11 (94 characters) ---
+a community garden gives neighbors a place to grow vegetables, share tools, and learn from one
+
+--- Chunk 12 (96 characters) ---
+and learn from one another. Volunteers plan the beds in early spring, check the soil, and choose
+
+--- Chunk 13 (93 characters) ---
+soil, and choose plants that suit the local weather. During summer, they water the garden and
+
+--- Chunk 14 (98 characters) ---
+the garden and invite families to harvest produce. The paragraph describes one connected activity,
+
+--- Chunk 15 (80 characters) ---
+connected activity, so keeping its sentences together can help preserve context.
+
+--- Chunk 16 (97 characters) ---
+Sometimes a single paragraph is longer than the preferred chunk size. A museum guide may describe
+
+--- Chunk 17 (92 characters) ---
+guide may describe how an artifact was found, cleaned, dated, and placed in an exhibit, with
+
+--- Chunk 18 (98 characters) ---
+in an exhibit, with several details in one continuous paragraph. A paragraph splitter can preserve
+
+--- Chunk 19 (95 characters) ---
+can preserve short paragraphs, but it has to divide an oversized paragraph somehow to respect a
+
+--- Chunk 20 (99 characters) ---
+to respect a maximum length. That division may happen within a sentence, so a reader should inspect
+
+--- Chunk 21 (82 characters) ---
+should inspect the boundary and decide whether the context remains understandable.
+
+--- Chunk 22 (96 characters) ---
+The iPhone section describes product specifications. A current iPhone model can include a bright
+
+--- Chunk 23 (99 characters) ---
+include a bright display, a capable processor, camera lenses for different shooting conditions, and
+
+--- Chunk 24 (93 characters) ---
+conditions, and battery features that support daily use. Specifications help shoppers compare
+
+--- Chunk 25 (92 characters) ---
+shoppers compare devices, but a list of features does not explain how Apple earns revenue or
+
+--- Chunk 26 (35 characters) ---
+earns revenue or manages its costs.
+
+--- Chunk 27 (96 characters) ---
+Apple's financial performance belongs to a different topic. Investors examine revenue, operating
+
+--- Chunk 28 (94 characters) ---
+revenue, operating expenses, profit, cash flow, and changes across fiscal periods. A financial
+
+--- Chunk 29 (97 characters) ---
+A financial report might explain that product sales and services both contribute to the company's
+
+--- Chunk 30 (92 characters) ---
+to the company's results. These figures provide business context, while phone specifications
+
+--- Chunk 31 (98 characters) ---
+specifications describe the device itself; mixing the two topics into one retrieval chunk can make
+
+--- Chunk 32 (60 characters) ---
+chunk can make a later question harder to answer accurately.
+
+--- Chunk 33 (99 characters) ---
+Weather reports provide another example of connected information. A forecast may state that rain is
+
+--- Chunk 34 (98 characters) ---
+state that rain is likely in the afternoon, describe expected temperatures, and recommend carrying
+
+--- Chunk 35 (96 characters) ---
+recommend carrying an umbrella. Those details are useful together because they describe the same
+
+--- Chunk 36 (86 characters) ---
+describe the same place and time. A chunk boundary placed between the forecast and its
+
+--- Chunk 37 (99 characters) ---
+forecast and its recommendation could leave a retrieval system with only half of the useful advice.
+
+--- Chunk 38 (95 characters) ---
+A recipe has a different structure. Ingredients form a list, while preparation steps describe a
+
+--- Chunk 39 (90 characters) ---
+steps describe a sequence: wash the vegetables, heat the pan, cook the onions, and add the
+
+--- Chunk 40 (95 characters) ---
+onions, and add the remaining ingredients. If the directions are split carelessly, a reader may
+
+--- Chunk 41 (94 characters) ---
+a reader may retrieve a step without the ingredient or timing it depends on. The best boundary
+
+--- Chunk 42 (88 characters) ---
+The best boundary therefore depends on how people will ask questions about the document.

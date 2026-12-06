@@ -1,0 +1,7 @@
+--- Chunk 1 (185 characters) ---
+Topic: iPhone specifications
+The iPhone has a high-resolution display and a multi-lens camera system. Its processor supports demanding apps, and its battery is designed for all-day use.
+
+--- Chunk 2 (205 characters) ---
+Topic: Apple financial information
+Apple reported revenue, operating income, and net income for the fiscal year. Investors compare these figures across reporting periods to understand business performance.
